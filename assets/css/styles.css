@@ -1,0 +1,72 @@
+:root {
+  --card-hover: #0d6efd;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+}
+
+.tool-card {
+  text-decoration: none;
+  border-color: #e9ecef;
+  transition: border-color .2s ease, transform .1s ease;
+}
+
+.tool-card:hover {
+  border-color: var(--card-hover);
+  transform: translateY(-2px);
+}
+
+.tool-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+
+.tool-card .card-title {
+  margin: 0;
+}
+
+.filters-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.category-chip {
+  cursor: pointer;
+  user-select: none;
+}
+
+.ad-slot {
+  min-height: 60px;
+}
+
+.tool-workspace {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: .5rem;
+  padding: 1rem;
+}
+
+.sticky-sidebar {
+  position: sticky;
+  top: 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .tool-workspace {
+    padding: .75rem;
+  }
+}
+
+
+

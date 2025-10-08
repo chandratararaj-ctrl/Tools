@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Resizer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="header-include"></div>
+  <main class="container py-4">
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <div class="tool-workspace">
+          <h1 class="h4 mb-3">Image Resizer</h1>
+          <div class="mb-3">
+            <input type="file" id="fileInput" accept="image/*" class="form-control">
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+              <label class="form-label">Width (px)</label>
+              <input type="number" id="width" class="form-control" min="1" value="800">
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label">Height (px)</label>
+              <input type="number" id="height" class="form-control" min="1" value="600">
+            </div>
+            <div class="col-12 col-md-3 d-flex align-items-end">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="lockAspect" checked>
+                <label class="form-check-label" for="lockAspect">Lock aspect</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label">Output</label>
+              <select id="format" class="form-select">
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WEBP</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <button id="resizeBtn" class="btn btn-primary">Resize & Download</button>
+          </div>
+          <div class="ratio ratio-16x9 bg-light border rounded d-flex align-items-center justify-content-center">
+            <canvas id="canvas" class="max-w-100 h-auto"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="sticky-sidebar d-flex flex-column gap-3">
+          <div class="ad-slot border rounded p-3 text-center bg-white" aria-label="Advertisement">Ad space 300x250</div>
+          <div class="ad-slot border rounded p-3 text-center bg-white" aria-label="Advertisement">Ad space 160x600</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-include"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    let originalImage = new Image();
+    let aspectRatio = 1;
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const fileInput = document.getElementById('fileInput');
+    const widthInput = document.getElementById('width');
+    const heightInput = document.getElementById('height');
+    const lockAspect = document.getElementById('lockAspect');
+
+    function renderPreview(w, h) {
+      if (!originalImage.src) return;
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(originalImage, 0, 0, w, h);
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      originalImage.onload = () => {
+        aspectRatio = originalImage.width / originalImage.height;
+        widthInput.value = originalImage.width;
+        heightInput.value = originalImage.height;
+        renderPreview(originalImage.width, originalImage.height);
+        URL.revokeObjectURL(url);
+      };
+      originalImage.src = url;
+    });
+
+    widthInput.addEventListener('input', () => {
+      const w = Math.max(1, parseInt(widthInput.value || '1', 10));
+      const h = lockAspect.checked ? Math.round(w / aspectRatio) : Math.max(1, parseInt(heightInput.value || '1', 10));
+      heightInput.value = h;
+      renderPreview(w, h);
+    });
+
+    heightInput.addEventListener('input', () => {
+      const h = Math.max(1, parseInt(heightInput.value || '1', 10));
+      const w = lockAspect.checked ? Math.round(h * aspectRatio) : Math.max(1, parseInt(widthInput.value || '1', 10));
+      widthInput.value = w;
+      renderPreview(w, h);
+    });
+
+    document.getElementById('resizeBtn').addEventListener('click', async () => {
+      if (!originalImage.src) return alert('Please select an image first');
+      const format = document.getElementById('format').value;
+      const w = Math.max(1, parseInt(widthInput.value || '1', 10));
+      const h = Math.max(1, parseInt(heightInput.value || '1', 10));
+      renderPreview(w, h);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `resized-${w}x${h}.${format.split('/')[1]}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }, format, format === 'image/jpeg' || format === 'image/webp' ? 0.92 : undefined);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => { window.includePartials(); });
+  </script>
+</body>
+</html>
+
+

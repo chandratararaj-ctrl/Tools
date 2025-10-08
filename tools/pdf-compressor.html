@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Compressor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div id="header-include"></div>
+  <main class="container py-4">
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <div class="tool-workspace">
+          <h1 class="h4 mb-3">PDF Compressor</h1>
+          <p class="text-muted small">Tip: For image-heavy PDFs, enable Rasterize Pages and use a lower DPI/quality and a Max long edge limit to avoid size increases.</p>
+          <div class="mb-3">
+            <input type="file" id="pdfInput" accept="application/pdf" class="form-control">
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Compatibility</label>
+              <select id="compat" class="form-select">
+                <option value="1">Max (smaller, modern readers)</option>
+                <option value="0" selected>Standard</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Mode</label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rasterize">
+                <label class="form-check-label" for="rasterize">Rasterize pages (best for scans/images)</label>
+              </div>
+            </div>
+          </div>
+          <div id="rasterOptions" class="row g-3 mb-3" style="display:none;">
+            <div class="col-12 col-md-4">
+              <label class="form-label">DPI</label>
+              <input type="number" id="dpi" class="form-control" value="96" min="72" max="200">
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label">JPEG Quality</label>
+              <input type="range" id="jpgQ" class="form-range" min="40" max="95" value="75">
+              <div class="small text-muted"><span id="jpgQVal">75</span>%</div>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label">Max long edge (px)</label>
+              <input type="number" id="maxEdge" class="form-control" value="1600" min="800" max="3000">
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="grayscale">
+                <label class="form-check-label" for="grayscale">Convert to grayscale</label>
+              </div>
+            </div>
+            <div class="col-12 col-md-4 d-flex align-items-end">
+              <button id="compressBtn" class="btn btn-primary w-100">Compress & Download</button>
+            </div>
+          </div>
+          <ul class="list-group small">
+            <li class="list-group-item">Original size: <span id="orig">-</span></li>
+            <li class="list-group-item">Compressed size: <span id="comp">-</span></li>
+            <li class="list-group-item">Saved: <span id="saved">-</span></li>
+          </ul>
+          <div id="progress" class="small text-muted mt-2" style="display:none;"></div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="sticky-sidebar d-flex flex-column gap-3">
+          <div class="ad-slot border rounded p-3 text-center bg-white" aria-label="Advertisement">Ad space 300x250</div>
+          <div class="ad-slot border rounded p-3 text-center bg-white" aria-label="Advertisement">Ad space 160x600</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-include"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';</script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    const input = document.getElementById('pdfInput');
+    const compat = document.getElementById('compat');
+    const rasterize = document.getElementById('rasterize');
+    const rasterOptions = document.getElementById('rasterOptions');
+    const dpiInput = document.getElementById('dpi');
+    const jpgQ = document.getElementById('jpgQ');
+    const jpgQVal = document.getElementById('jpgQVal');
+    const progressEl = document.getElementById('progress');
+    const maxEdgeInput = document.getElementById('maxEdge');
+    const grayscaleInput = document.getElementById('grayscale');
+    let originalFile;
+    function fmt(b){if(!b) return '-'; const k=1024; const s=['B','KB','MB','GB']; const i=Math.floor(Math.log(b)/Math.log(k)); return (b/Math.pow(k,i)).toFixed(2)+' '+s[i];}
+    input.addEventListener('change',(e)=>{originalFile = e.target.files && e.target.files[0]; document.getElementById('orig').textContent = originalFile?fmt(originalFile.size):'-';});
+    rasterize.addEventListener('change',()=>{ rasterOptions.style.display = rasterize.checked ? '' : 'none'; });
+    jpgQ.addEventListener('input',()=>{ jpgQVal.textContent = jpgQ.value; });
+    document.getElementById('compressBtn').addEventListener('click', async ()=>{
+      if(!originalFile) return alert('Choose a PDF');
+      if(!rasterize.checked){
+        const bytes = await originalFile.arrayBuffer();
+        const pdfDoc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+        const out = await pdfDoc.save({ useObjectStreams: compat.value === '1', addDefaultPage: false, objectsPerTick: 50 });
+        document.getElementById('comp').textContent = fmt(out.byteLength);
+        const saved = Math.max(0, originalFile.size - out.byteLength);
+        document.getElementById('saved').textContent = fmt(saved) + ' (' + (originalFile.size? (saved/originalFile.size*100).toFixed(1):0) + '%)';
+        const blob = new Blob([out], {type:'application/pdf'});
+        const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='compressed.pdf'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+        return;
+      }
+      // Rasterize mode
+      progressEl.style.display='';
+      progressEl.textContent='Loading PDF...';
+      const buf = await originalFile.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({data: buf}).promise;
+      const outDoc = await PDFLib.PDFDocument.create();
+      const targetDpi = Math.max(72, Math.min(200, parseInt(dpiInput.value||'110',10)));
+      const quality = Math.max(0.4, Math.min(0.95, parseInt(jpgQ.value||'80',10)/100));
+      for(let p=1;p<=pdf.numPages;p++){
+        progressEl.textContent = `Rendering page ${p} of ${pdf.numPages}...`;
+        const page = await pdf.getPage(p);
+        const viewport = page.getViewport({ scale: 1 });
+        // Default PDF point is 72 DPI. Scale factor = targetDpi / 72
+        const scale = targetDpi / 72;
+        const scaled = page.getViewport({ scale });
+        let canvas = document.createElement('canvas');
+        let ctx = canvas.getContext('2d');
+        canvas.width = Math.max(1, Math.floor(scaled.width));
+        canvas.height = Math.max(1, Math.floor(scaled.height));
+        await page.render({ canvasContext: ctx, viewport: scaled, intent: 'print' }).promise;
+        // Optional grayscale conversion
+        if (grayscaleInput.checked) {
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const y = 0.2126 * d[i] + 0.7152 * d[i+1] + 0.0722 * d[i+2];
+            d[i] = d[i+1] = d[i+2] = y;
+          }
+          ctx.putImageData(imgData, 0, 0);
+        }
+        // Downscale to max long edge if needed
+        const maxEdge = Math.max(800, Math.min(3000, parseInt(maxEdgeInput.value||'1600', 10)));
+        const longEdge = Math.max(canvas.width, canvas.height);
+        if (longEdge > maxEdge) {
+          const scaleDown = maxEdge / longEdge;
+          const w2 = Math.max(1, Math.round(canvas.width * scaleDown));
+          const h2 = Math.max(1, Math.round(canvas.height * scaleDown));
+          const tmp = document.createElement('canvas');
+          tmp.width = w2; tmp.height = h2;
+          const tctx = tmp.getContext('2d');
+          tctx.imageSmoothingEnabled = true; tctx.imageSmoothingQuality = 'high';
+          tctx.drawImage(canvas, 0, 0, w2, h2);
+          canvas = tmp; ctx = tctx;
+        }
+        const blob = await new Promise(res=>canvas.toBlob(res, 'image/jpeg', quality));
+        const bytes = await blob.arrayBuffer();
+        const jpg = await outDoc.embedJpg(bytes);
+        const pdfPage = outDoc.addPage([viewport.width, viewport.height]);
+        // Fit image to page size
+        pdfPage.drawImage(jpg, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+      }
+      progressEl.textContent='Saving PDF...';
+      const out = await outDoc.save({ useObjectStreams: compat.value === '1' });
+      progressEl.style.display='none';
+      document.getElementById('comp').textContent = fmt(out.byteLength);
+      const saved = Math.max(0, originalFile.size - out.byteLength);
+      document.getElementById('saved').textContent = fmt(saved) + ' (' + (originalFile.size? (saved/originalFile.size*100).toFixed(1):0) + '%)';
+      const blob = new Blob([out], {type:'application/pdf'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='compressed.pdf'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    });
+    document.addEventListener('DOMContentLoaded',()=>{window.includePartials();});
+  </script>
+</body>
+</html>
+
+

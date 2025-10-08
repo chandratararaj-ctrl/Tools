@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emoji Keyboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/styles.css" rel="stylesheet">
+  <style>
+    .emoji-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(48px,1fr)); gap:.5rem; }
+    .emoji-btn { font-size: 24px; line-height: 48px; text-align:center; border:1px solid #e9ecef; border-radius:.5rem; background:#fff; cursor:pointer; }
+    .emoji-btn:hover { background:#f1f3f5; }
+  </style>
+</head>
+<body>
+  <div id="header-include"></div>
+  <main class="container py-4">
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <div class="tool-workspace">
+          <h1 class="h4 mb-3">Emoji Keyboard</h1>
+          <div class="row g-2 mb-3">
+            <div class="col-12 col-md-8"><input id="search" class="form-control" placeholder="Search emojis (e.g., smile, heart)"></div>
+            <div class="col-12 col-md-4 d-grid"><button id="copyAll" class="btn btn-outline-secondary">Copy Selected</button></div>
+          </div>
+          <div id="selected" class="form-control mb-3" style="min-height:48px"></div>
+          <div id="grid" class="emoji-grid"></div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="sticky-sidebar d-flex flex-column gap-3">
+          <div class="ad-slot border rounded p-3 text-center bg-white" aria-label="Advertisement">Ad space 300x250</div>
+          <div class="ad-slot border rounded p-3 text-center bg-white" aria-label="Advertisement">Ad space 160x600</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-include"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    const emojis = [
+      {c:'😀', k:'grinning smile happy'}, {c:'😁', k:'beaming smile happy'}, {c:'😂', k:'joy laugh tears'},
+      {c:'🤣', k:'rofl'}, {c:'😊', k:'blush smile'}, {c:'😍', k:'heart eyes love'}, {c:'😘', k:'kiss'},
+      {c:'😎', k:'cool sunglasses'}, {c:'🤩', k:'star struck'}, {c:'😇', k:'angel'}, {c:'🤔', k:'thinking'},
+      {c:'😴', k:'sleep'}, {c:'😢', k:'cry sad'}, {c:'😭', k:'sob'}, {c:'😡', k:'angry'}, {c:'👍', k:'thumbs up'},
+      {c:'👎', k:'thumbs down'}, {c:'🙏', k:'pray thanks'}, {c:'👏', k:'clap'}, {c:'🔥', k:'fire'}, {c:'✨', k:'sparkles'},
+      {c:'🎉', k:'party'}, {c:'💯', k:'100'}, {c:'❤️', k:'heart'}, {c:'💖', k:'sparkle heart'}, {c:'💙', k:'blue heart'},
+      {c:'🧠', k:'brain'}, {c:'💡', k:'bulb idea'}, {c:'🚀', k:'rocket'}, {c:'🌟', k:'star'}
+    ];
+    const grid = document.getElementById('grid');
+    const selected = document.getElementById('selected');
+    function render(filter){
+      grid.innerHTML='';
+      const q=(filter||'').toLowerCase();
+      emojis.filter(e=>!q || e.k.includes(q)).forEach(e=>{
+        const btn=document.createElement('button'); btn.type='button'; btn.className='emoji-btn'; btn.textContent=e.c;
+        btn.addEventListener('click',()=>{ selected.textContent += e.c; });
+        grid.appendChild(btn);
+      });
+    }
+    document.getElementById('search').addEventListener('input',(e)=>render(e.target.value));
+    document.getElementById('copyAll').addEventListener('click', async ()=>{ if(selected.textContent){ await navigator.clipboard.writeText(selected.textContent); }});
+    document.addEventListener('DOMContentLoaded',()=>{window.includePartials(); render('');});
+  </script>
+</body>
+</html>
+
+

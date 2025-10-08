@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Multi-Tools Hub</title>
+  <meta name="description" content="Free online tools: image utilities, PDF tools, social media helpers. Resize, compress, convert images and PDFs, generate QR codes, and more.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/styles.css" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.png">
+    <meta name="theme-color" content="#0d6efd">
+  <meta name="keywords" content="image tools, pdf tools, social media tools, web tools">
+  <link rel="canonical" href="/">
+  <meta property="og:title" content="Multi-Tools Hub">
+  <meta property="og:description" content="Free online tools for images, PDFs, and social media.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Multi-Tools Hub","url":"/","potentialAction":{"@type":"SearchAction","target":"/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+</head>
+<body>
+    <div id="header-include"></div>
+
+    <main class="container py-4">
+    <div class="filters-bar rounded-3 p-3 mb-3">
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <span class="text-muted small me-2">Filter:</span>
+        <button class="btn btn-sm btn-outline-secondary category-chip active" type="button" data-filter-category="all">All</button>
+        <button class="btn btn-sm btn-outline-secondary category-chip" type="button" data-filter-category="image">Image</button>
+        <button class="btn btn-sm btn-outline-secondary category-chip" type="button" data-filter-category="pdf">PDF</button>
+        <button class="btn btn-sm btn-outline-secondary category-chip" type="button" data-filter-category="social">Social</button>
+      </div>
+    </div>
+        <div class="row g-3 align-items-center mb-4">
+            <div class="col-12 col-md-8">
+                <input id="toolSearch" type="search" class="form-control form-control-lg" placeholder="Search tools (e.g., image, pdf, youtube)">
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="ad-slot border rounded-3 p-3 text-center bg-light" aria-label="Advertisement">
+                    <!-- adsbygoogle placeholder: replace data-ad-client and data-ad-slot -->
+                    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="YYYY" data-ad-format="horizontal"></ins> -->
+                    Ad space 728x90
+                </div>
+            </div>
+        </div>
+
+        <section class="mb-4">
+            <h2 class="h4 mb-3">Image Tools</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 tool-grid" data-category="image">
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/image-resizer.html" data-keywords="resize image photo scale compress">
+                        <div class="card-body">
+                            <h3 class="h6">Image Resizer</h3>
+                            <p class="small text-muted mb-0">Resize images by width/height, keep aspect ratio.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/image-compressor.html" data-keywords="compress image jpg png quality reduce size">
+                        <div class="card-body">
+                            <h3 class="h6">Image Compressor</h3>
+                            <p class="small text-muted mb-0">Reduce image file size in browser.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/image-cropper.html" data-keywords="crop image cut trim aspect">
+                        <div class="card-body">
+                            <h3 class="h6">Image Cropper</h3>
+                            <p class="small text-muted mb-0">Crop images to custom aspect or area.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/webp-to-png.html" data-keywords="convert webp png image format">
+                        <div class="card-body">
+                            <h3 class="h6">Convert WebP to PNG</h3>
+                            <p class="small text-muted mb-0">Convert .webp images to .png locally.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/qr-code-generator.html" data-keywords="qr code generator create">
+                        <div class="card-body">
+                            <h3 class="h6">QR Code Generator</h3>
+                            <p class="small text-muted mb-0">Create QR codes from text/URLs.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-4">
+            <h2 class="h4 mb-3">PDF Tools</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 tool-grid" data-category="pdf">
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/pdf-compressor.html" data-keywords="pdf compress reduce size optimize">
+                        <div class="card-body">
+                            <h3 class="h6">PDF Compressor</h3>
+                            <p class="small text-muted mb-0">Compress PDF files in browser.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/pdf-merger.html" data-keywords="pdf merge combine join">
+                        <div class="card-body">
+                            <h3 class="h6">PDF Merger</h3>
+                            <p class="small text-muted mb-0">Merge multiple PDFs into one.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/pdf-splitter.html" data-keywords="pdf split extract pages">
+                        <div class="card-body">
+                            <h3 class="h6">PDF Splitter</h3>
+                            <p class="small text-muted mb-0">Split a PDF into selected pages.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/pdf-to-word.html" data-keywords="pdf to word docx convert">
+                        <div class="card-body">
+                            <h3 class="h6">PDF to Word</h3>
+                            <p class="small text-muted mb-0">Convert PDF to .docx (client-side/basic).</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-4">
+            <h2 class="h4 mb-3">Social Media Tools</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 tool-grid" data-category="social">
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/youtube-thumbnail-downloader.html" data-keywords="youtube thumbnail download">
+                        <div class="card-body">
+                            <h3 class="h6">YouTube Thumbnail Downloader</h3>
+                            <p class="small text-muted mb-0">Download thumbnails by video URL.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/instagram-photo-downloader.html" data-keywords="instagram photo download">
+                        <div class="card-body">
+                            <h3 class="h6">Instagram Photo Downloader</h3>
+                            <p class="small text-muted mb-0">UI with note about backend requirement.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/twitter-video-downloader.html" data-keywords="twitter x video download">
+                        <div class="card-body">
+                            <h3 class="h6">Twitter Video Downloader</h3>
+                            <p class="small text-muted mb-0">UI + backend requirement notice.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/facebook-video-downloader.html" data-keywords="facebook video download">
+                        <div class="card-body">
+                            <h3 class="h6">Facebook Video Downloader</h3>
+                            <p class="small text-muted mb-0">UI + backend requirement notice.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/tiktok-video-downloader.html" data-keywords="tiktok video download">
+                        <div class="card-body">
+                            <h3 class="h6">TikTok Video Downloader</h3>
+                            <p class="small text-muted mb-0">UI + backend requirement notice.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/youtube-tags-extractor.html" data-keywords="youtube tags extractor seo">
+                        <div class="card-body">
+                            <h3 class="h6">YouTube Tags Extractor</h3>
+                            <p class="small text-muted mb-0">Needs API key or backend.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/hashtag-generator.html" data-keywords="hashtag generator social seo">
+                        <div class="card-body">
+                            <h3 class="h6">Hashtag Generator</h3>
+                            <p class="small text-muted mb-0">Generate related hashtags from a topic.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/social-media-post-generator.html" data-keywords="social media post generator captions">
+                        <div class="card-body">
+                            <h3 class="h6">Social Media Post Generator</h3>
+                            <p class="small text-muted mb-0">Create post templates and captions.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a class="card tool-card h-100" href="tools/emoji-keyboard.html" data-keywords="emoji keyboard picker copy">
+                        <div class="card-body">
+                            <h3 class="h6">Emoji Keyboard</h3>
+                            <p class="small text-muted mb-0">Pick and copy emojis easily.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-3 mt-4">
+            <div class="col-12 col-lg-8">
+                <div class="ad-slot border rounded-3 p-4 text-center bg-light" aria-label="Advertisement">
+                    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="YYYY" data-ad-format="rectangle"></ins> -->
+                    Ad space 336x280
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="ad-slot border rounded-3 p-4 text-center bg-light" aria-label="Advertisement">
+                    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="YYYY" data-ad-format="vertical"></ins> -->
+                    Ad space 300x600
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-include"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            window.includePartials();
+            window.setupSearchFilter();
+        window.setupCategoryFilters();
+        });
+    </script>
+    <!-- Example AdSense include placeholder; replace with your own publisher code -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR-CLIENT-ID" crossorigin="anonymous"></script> -->
+</body>
+</html>
+
+
